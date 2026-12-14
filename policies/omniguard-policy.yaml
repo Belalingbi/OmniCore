@@ -1,0 +1,53 @@
+omniguard_policy_version: "1.0"
+enforcement_mode: "STRICT"
+
+global_hardening:
+  ring0_minimal_kernel: true
+  iommu_driver_isolation: true
+  wx_enforced_by_default: true
+  cross_personality_memory_access: false
+  audit_log_enabled: true
+  hmac_sha256_audit_seal: true
+
+personalities:
+  WINDOWS:
+    allowed_syscalls:
+      - "NtCreateFile"
+      - "NtReadFile"
+      - "NtWriteFile"
+      - "NtAllocateVirtualMemory"
+      - "NtFreeVirtualMemory"
+      - "NtQuerySystemInformation"
+    denied_syscalls_action: "KILL_ISOLATE"
+
+  LINUX:
+    allowed_syscalls:
+      - "SYS_read"
+      - "SYS_write"
+      - "SYS_openat"
+      - "SYS_mmap"
+      - "SYS_mprotect"
+      - "SYS_socket"
+      - "SYS_connect"
+    forbidden_syscalls:
+      - "SYS_init_module"
+      - "SYS_finit_module"
+      - "SYS_ptrace"
+    denied_syscalls_action: "KILL_ISOLATE"
+
+  MACOS:
+    allowed_syscalls:
+      - "BSD_read"
+      - "BSD_write"
+      - "BSD_mmap"
+      - "MACH_msg_send"
+      - "MACH_msg_recv"
+    denied_syscalls_action: "KILL_ISOLATE"
+
+  ANDROID:
+    allowed_syscalls:
+      - "BIONIC_read"
+      - "BIONIC_write"
+      - "BIONIC_mmap"
+      - "BINDER_ioctl_filtered"
+    denied_syscalls_action: "KILL_ISOLATE"

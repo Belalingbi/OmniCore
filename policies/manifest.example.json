@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.omnios.org/v1/omni-manifest.json",
+  "app_id": "org.example.winapp",
+  "name": "Logiciel Pro Windows",
+  "version": "2.4.1",
+  "target_personality": "WINDOWS",
+  "entry_point": "payload/bin/app_win32.exe",
+  "architecture_support": ["x86_64", "arm64"],
+  "sandboxing": {
+    "default_policy": "DENY",
+    "wx_memory_enforcement": true,
+    "allow_jit": false,
+    "network_access": false,
+    "raw_sockets_allowed": false,
+    "allowed_volumes": [
+      {
+        "path": "/Volumes/WindowsC/Users/Shared/",
+        "access": "READ_WRITE",
+        "allow_ads_emulation": true
+      }
+    ],
+    "registry_isolation": "virtualized_private",
+    "devices": {
+      "display": true,
+      "audio_output": true,
+      "audio_input_mic": false,
+      "camera": false,
+      "bluetooth_hid": true
+    },
+    "ipc_zero_copy": {
+      "allow_compositor_surface": true,
+      "allow_cross_personality_shared_mem": false
+    },
+    "resource_limits": {
+      "max_memory_mb": 2048,
+      "max_handles_or_fds": 1024,
+      "wakelock_max_ms": 5000
+    },
+    "on_violation": "KILL_ISOLATE"
+  },
+  "dependencies": [
+    {
+      "runtime_id": "omni-runtime-win32-base",
+      "version": "1.0.0",
+      "readonly_shared": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Build outputs
+build/
+*.o
+*.elf
+*.bin
+*.efi
+*.iso
+*.img
+*.exe
+ovmf_vars*.fd
+
+# Caches & IDE
+.zig-cache/
+zig-out/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

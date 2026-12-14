@@ -1,0 +1,44 @@
+name: OmniOS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  linux-build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build & verification dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            python3 \
+            gcc-mingw-w64-x86-64 \
+            gnu-efi \
+            qemu-system-x86 \
+            ovmf \
+            xorriso
+
+      - name: Run hardened build, unit tests, fuzzing & demo
+        run: |
+          python3 scripts/build.py --test --demo
+
+  windows-build-and-verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ziglang C/UEFI cross-compiler
+        run: python -m pip install ziglang
+
+      - name: Build & verify Windows + UEFI + Bare-Metal Kernel
+        run: python scripts/build.py --all
